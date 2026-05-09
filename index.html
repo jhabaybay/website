@@ -284,6 +284,42 @@
 
     .card:hover .card-arrow { gap: 10px; }
 
+    /* ── Coming soon state ── */
+    .card.coming-soon {
+      cursor: default;
+      opacity: 0.55;
+    }
+    .card.coming-soon:hover {
+      transform: none;
+    }
+    .card.coming-soon::after {
+      display: none;
+    }
+    .coming-soon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 28px;
+      color: var(--text-secondary);
+    }
+    .coming-soon-badge::before {
+      content: '';
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
     .card-arrow svg {
       width: 14px;
       height: 14px;
@@ -359,28 +395,22 @@
       </a>
 
       <!-- The Ideas Guy Podcast -->
-      <a href="#" class="card card-3">
+      <div class="card card-3 coming-soon">
         <div class="card-icon">💡</div>
         <span class="card-tag">Podcast</span>
         <h2>The Ideas Guy Podcast</h2>
         <p>Conversations about creativity, entrepreneurship, and big ideas. Tune in for episodes that challenge how you think and build.</p>
-        <span class="card-arrow">
-          Listen Now
-          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
+        <span class="coming-soon-badge">Coming Soon</span>
+      </div>
 
       <!-- UGC Coaching Program -->
-      <a href="#" class="card card-4">
+      <div class="card card-4 coming-soon">
         <div class="card-icon">🚀</div>
         <span class="card-tag">Coaching</span>
         <h2>UGC Coaching Program</h2>
         <p>Learn how to build a profitable UGC business from scratch. Step-by-step guidance on pitching, creating, and landing brand deals.</p>
-        <span class="card-arrow">
-          Join Program
-          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
+        <span class="coming-soon-badge">Coming Soon</span>
+      </div>
 
     </div>
   </div>
