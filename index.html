@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Gettlin — Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f0f0f8;
+      --text-secondary: #888899;
+      --accent-1: #7c5cfc;
+      --accent-2: #fc5c7d;
+      --accent-3: #43e97b;
+      --accent-4: #f7971e;
+      --card-hover-bg: #16161f;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Ambient glow blobs ── */
+    .glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-1 {
+      width: 600px; height: 600px;
+      background: var(--accent-1);
+      top: -200px; left: -200px;
+    }
+    .glow-2 {
+      width: 500px; height: 500px;
+      background: var(--accent-2);
+      bottom: -150px; right: -150px;
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 48px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .logo span {
+      color: var(--text-primary);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 80px 0 64px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-1);
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--accent-1);
+      border-radius: 1px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    /* ── Cards grid ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      padding-bottom: 80px;
+    }
+
+    @media (max-width: 640px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 52px 0 48px;
+      }
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 36px 32px;
+      text-decoration: none;
+      color: inherit;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover-bg);
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .card-1::after { box-shadow: inset 0 0 0 1px var(--accent-1), 0 0 40px -10px var(--accent-1); }
+    .card-2::after { box-shadow: inset 0 0 0 1px var(--accent-2), 0 0 40px -10px var(--accent-2); }
+    .card-3::after { box-shadow: inset 0 0 0 1px var(--accent-3), 0 0 40px -10px var(--accent-3); }
+    .card-4::after { box-shadow: inset 0 0 0 1px var(--accent-4), 0 0 40px -10px var(--accent-4); }
+
+    .card:hover::after { opacity: 1; }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+      flex-shrink: 0;
+    }
+
+    .card-1 .card-icon { background: rgba(124, 92, 252, 0.15); }
+    .card-2 .card-icon { background: rgba(252, 92, 125, 0.15); }
+    .card-3 .card-icon { background: rgba(67, 233, 123, 0.15); }
+    .card-4 .card-icon { background: rgba(247, 151, 30, 0.15); }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+
+    .card-1 .card-tag { background: rgba(124, 92, 252, 0.15); color: #a888ff; }
+    .card-2 .card-tag { background: rgba(252, 92, 125, 0.15); color: #ff8fab; }
+    .card-3 .card-tag { background: rgba(67, 233, 123, 0.15); color: #43e97b; }
+    .card-4 .card-tag { background: rgba(247, 151, 30, 0.15); color: #ffc06b; }
+
+    .card h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .card-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 28px;
+      transition: gap 0.2s ease;
+    }
+
+    .card-1 .card-arrow { color: #a888ff; }
+    .card-2 .card-arrow { color: #ff8fab; }
+    .card-3 .card-arrow { color: #43e97b; }
+    .card-4 .card-arrow { color: #ffc06b; }
+
+    .card:hover .card-arrow { gap: 10px; }
+
+    .card-arrow svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    footer a:hover { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <div class="wrapper">
+
+    <header>
+      <div class="logo"><span>Alex</span> Gettlin</div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-eyebrow">What I do</div>
+      <h1>Content. Studio.<br /><em>Ideas. Growth.</em></h1>
+      <p class="hero-sub">Explore everything I create — from brand content and studio work to podcasting and coaching. Click a category to dive in.</p>
+    </section>
+
+    <p class="section-label">Services &amp; Projects</p>
+
+    <div class="cards">
+
+      <!-- UGC Portfolio -->
+      <a href="https://alexgettlin.com/" target="_blank" rel="noopener noreferrer" class="card card-1">
+        <div class="card-icon">🎬</div>
+        <span class="card-tag">Portfolio</span>
+        <h2>UGC Portfolio</h2>
+        <p>Browse my user-generated content work — brand collaborations, organic-style videos, and performance-driven creative for top brands.</p>
+        <span class="card-arrow">
+          View Portfolio
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+      <!-- SkewedOrbit Studio -->
+      <a href="https://www.skewedorbitstudios.com/" target="_blank" rel="noopener noreferrer" class="card card-2">
+        <div class="card-icon">🎙️</div>
+        <span class="card-tag">Studio</span>
+        <h2>SkewedOrbit Studio</h2>
+        <p>A full-service creative studio built for creators and brands. Production, strategy, and storytelling — all under one roof.</p>
+        <span class="card-arrow">
+          Visit Studio
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+      <!-- The Ideas Guy Podcast -->
+      <a href="#" class="card card-3">
+        <div class="card-icon">💡</div>
+        <span class="card-tag">Podcast</span>
+        <h2>The Ideas Guy Podcast</h2>
+        <p>Conversations about creativity, entrepreneurship, and big ideas. Tune in for episodes that challenge how you think and build.</p>
+        <span class="card-arrow">
+          Listen Now
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+      <!-- UGC Coaching Program -->
+      <a href="#" class="card card-4">
+        <div class="card-icon">🚀</div>
+        <span class="card-tag">Coaching</span>
+        <h2>UGC Coaching Program</h2>
+        <p>Learn how to build a profitable UGC business from scratch. Step-by-step guidance on pitching, creating, and landing brand deals.</p>
+        <span class="card-arrow">
+          Join Program
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Alex Gettlin &nbsp;·&nbsp; <a href="https://alexgettlin.com/" target="_blank" rel="noopener noreferrer">alexgettlin.com</a></p>
+  </footer>
+
+</body>
+</html>
